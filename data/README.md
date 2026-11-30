@@ -23,3 +23,11 @@ Each value is the daily average exchange rate of the US dollar in Canadian dolla
 
 ## Processed files
 Cleaned and derived files are saved in `processed/` by the analysis notebook.
+
+### usd_cad_daily_clean.csv
+Created by `notebooks/01_analysis.ipynb` from the raw file.
+- Columns: `date` (YYYY-MM-DD) and `usd_cad` (CAD per 1 USD).
+- 2,467 rows, one per business day, sorted by date, from 2017-01-03 to 2026-11-23.
+- Cleaning applied: metadata lines skipped, date column converted to a date type, rate column renamed, rows sorted by date.
+- Checks passed: no duplicate dates, no missing rates, and the minimum (1.2040) and maximum (1.4603) match the raw file.
+- No values were changed or filled in.
