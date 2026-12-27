@@ -12,7 +12,7 @@ When a business bills in US dollars and reports in Canadian dollars, the CAD val
 
 ## Roadmap
 - [x] **Data foundation:** Bank of Canada daily USD/CAD rates (2017 to 2026) sourced, documented, cleaned and validated
-- [ ] **Rate behaviour:** daily changes, rolling volatility and the largest historical moves
+- [x] **Rate behaviour:** daily changes, rolling volatility and the largest historical moves
 - [ ] **Conversion framework:** rule for weekends and holidays, and three date conventions defined (invoice date, credit note date, payment date)
 - [ ] **Synthetic dataset:** invented USD invoices and credit notes with realistic delays
 - [ ] **Core analysis:** CAD difference between conventions, by delay length and by calm vs. volatile periods
