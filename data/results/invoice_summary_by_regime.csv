@@ -1,0 +1,5 @@
+regime,documents,mean_abs_gap_cad,mean_abs_gap_pct,net_gap_cad
+calm,509,162.7588,0.0167,20855.0014
+middle,965,157.256,0.0178,-1166.9056
+unknown,22,117.245,0.0155,2265.7375
+volatile,504,171.7055,0.0183,-2684.77
