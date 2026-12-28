@@ -62,3 +62,18 @@ All invoice and credit note data is invented. It is not based on any real client
 - Amounts follow a skewed (lognormal) distribution with a typical value of about US$5,000, limited to between US$200 and US$100,000.
 - Credit notes are dated 10 to 90 days after the invoice and cover 25%, 50% or 100% of the invoice amount (40%, 40% and 20% of credit notes). They may also fall on weekends or holidays.
 - These values are assumptions chosen for the analysis. They are not taken from any real business.
+
+## Results files
+Created by `notebooks/04_conversion_gaps.ipynb` from the synthetic invoices and credit notes and the calendar-day rate series. Saved in `results/`.
+
+Definitions:
+- Convention A converts at the invoice date's rate, B at the credit note date's rate, C at the payment date's rate. Weekend and holiday dates use the most recent published rate.
+- For invoices, the gap compares C with A. For credit notes, the gap compares B with A.
+- `gap_cad` is the CAD value under the later date's rate minus the CAD value under the earlier date's rate. It is positive when the later rate gives more CAD. `gap_pct` is that difference as a share of the earlier value.
+- `regime` is based on `vol_21d` on the invoice date. "Volatile" is the top quarter of all days, "calm" is the bottom quarter, "middle" is the rest, and "unknown" is the first days of 2017 before a 21-day volatility exists.
+
+Files:
+- `invoice_gaps.csv`: 2,000 invoices with rates, CAD values, gaps, delay, volatility and regime.
+- `credit_note_gaps.csv`: 240 credit notes with rates, CAD values, gaps, delay and regime.
+- `invoice_summary_by_terms.csv` and `invoice_summary_by_regime.csv`: invoice gaps by payment terms and by regime.
+- `credit_summary_by_delay.csv` and `credit_summary_by_regime.csv`: credit note gaps by delay band and by regime.

@@ -50,3 +50,5 @@ Python (pandas, NumPy)
 - `notebooks/01_analysis.ipynb`: loading, inspecting and cleaning the data
 - `notebooks/02_rate_behaviour.ipynb`: daily changes, rolling volatility, largest moves, monthly checks
 - `notebooks/03_conversion_rule.ipynb`: weekend and holiday rule, tested on selected dates
+- `notebooks/04_conversion_gaps.ipynb`: converts invoices and credit notes under the three conventions and summarises the gaps
+- `data/results/`: document-level gaps and summary tables
