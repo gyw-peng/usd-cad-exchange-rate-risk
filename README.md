@@ -3,6 +3,8 @@
 ## Question
 When a business bills in US dollars and reports in Canadian dollars, the CAD value of an invoice depends on which day's exchange rate is used. How much does that choice matter for an invoice, a later credit note, or a payment made on different dates, and how does the effect change in calm and volatile periods?
 
+"Risk" here means exposure: how sensitive the recorded CAD value of a USD document is to the choice of conversion date. This is a sensitivity analysis on historical rates. It does not forecast rates or estimate losses.
+
 ## Findings
 Based on 2,000 invented USD invoices and 240 invented credit notes, converted at Bank of Canada rates from 2017 to 2026. The results show how sensitive the CAD value is to the date chosen under the stated assumptions. They are not findings about any real business.
 
@@ -14,13 +16,18 @@ Based on 2,000 invented USD invoices and 240 invented credit notes, converted at
 
 ![Average gap by payment terms and market condition](charts/gap_by_terms_and_regime.png)
 
-**Gaps largely cancel in total, but not individually.** The average gap across all invoices is +0.09% and 52% are positive. The typical size of one gap, ignoring direction, is 1.76% of the invoice value, and individual gaps range from about -7.9% to +10.8%.
+**Gaps largely cancel in total, but not individually.** The average gap across all invoices is +0.09% and 52% are positive. The typical size of one gap, ignoring direction, is 1.76% of the invoice value, and individual gaps range from -7.85% to +10.83%.
 
 ![Distribution of gaps](charts/gap_distribution.png)
 
 **Credit notes show a similar pattern.** The gap between the credit note date's rate and the invoice date's rate averages 1.04% for credit notes dated within 30 days of the invoice, 1.93% for 31 to 60 days and 2.05% for 61 to 90 days. With only 240 credit notes (49, 96 and 95 per group), these figures are less certain than the invoice results.
 
 ![Credit note gap by delay](charts/credit_gap_by_delay.png)
+
+## Dashboard
+A one-page Power BI dashboard summarises the results. The file is `dashboard/dashboard.pbix` and needs Power BI Desktop on Windows. All data in it is invented.
+
+![Power BI dashboard](dashboard/dashboard.png)
 
 ## Method
 1. Clean and validate public Bank of Canada daily USD/CAD rates.
@@ -36,13 +43,18 @@ Each amount is converted at the Bank of Canada rate for a chosen date. If no rat
 - **Convention B:** the credit note date's rate
 - **Convention C:** the payment date's rate
 
-For invoices, the gap compares C with A. For credit notes, it compares B with A. A positive gap means the later date's rate gives more CAD. Rates exist only from 2017-01-03 to 2026-11-23, so all invented dates stay inside that range. The rule was tested on a Saturday, a Sunday, Christmas Day, Boxing Day and Canada Day.
+For invoices, the gap compares C with A. For credit notes, it compares B with A. A positive gap means the later date's rate gives more CAD. Rates exist only from 2017-01-03 to 2026-11-23, so all invented dates stay inside that range.
 
 ### Market condition
 "Volatile" means the invoice date's 21-day volatility is in the top quarter of all days, and "calm" means the bottom quarter.
 
 ### Synthetic data
 All invoices and credit notes are invented by `src/make_invoices.py` with a fixed seed, so the same files are produced every run. No real client or company data is used. The assumptions are listed in `data/README.md`.
+
+## Checks
+- The weekend and holiday rule was tested on a Saturday, a Sunday, Christmas Day, Boxing Day and Canada Day.
+- One invoice conversion (INV-0101) was recalculated by hand from the rate file and matched.
+- Running `src/make_invoices.py` again with the same seed produces identical files.
 
 ## Limitations
 - The invoices, delays, amounts and credit note rates are invented assumptions. Different assumptions would give different sizes.
@@ -51,6 +63,14 @@ All invoices and credit notes are invented by `src/make_invoices.py` with a fixe
 - One currency pair (USD/CAD) and one direction (USD documents converted to CAD).
 - The gap is a difference in recorded CAD value between two conventions. It is not a profit or loss, and the project does not claim any savings.
 
+## How to reproduce
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python src/make_invoices.py
+
+Then run notebooks 04 and 05 in order. Notebooks 01 to 03 rebuild the processed rate files from the raw file; the processed files are already included.
+
 ## Roadmap
 - [x] **Data foundation:** Bank of Canada daily USD/CAD rates (2017 to 2026) sourced, documented, cleaned and validated
 - [x] **Rate behaviour:** daily changes, rolling volatility and the largest historical moves
@@ -58,12 +78,12 @@ All invoices and credit notes are invented by `src/make_invoices.py` with a fixe
 - [x] **Synthetic dataset:** invented USD invoices and credit notes with realistic delays
 - [x] **Core analysis:** CAD difference between conventions, by delay length and by calm vs. volatile periods
 - [x] **Findings:** charts and written conclusions
-- [ ] **Dashboard:** interactive summary of the results (Power BI)
-- [ ] **Write-up:** final README with method, findings and limitations
+- [x] **Dashboard:** one-page summary of the results (Power BI)
+- [x] **Write-up:** README with method, findings and limitations
 - [ ] **Extension:** Monte Carlo simulation of future exchange-rate paths and Value at Risk
 
 ## Tools
-Python (pandas, NumPy, matplotlib)
+Python (pandas, NumPy, matplotlib), Power BI
 
 ## Repository layout
 - `data/raw/`: original Bank of Canada file, unedited
@@ -78,3 +98,4 @@ Python (pandas, NumPy, matplotlib)
 - `notebooks/04_conversion_gaps.ipynb`: converts documents under the three conventions and summarises the gaps
 - `notebooks/05_findings.ipynb`: builds the charts
 - `charts/`: saved chart images
+- `dashboard/`: Power BI file and screenshot
