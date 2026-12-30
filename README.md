@@ -3,8 +3,6 @@
 ## Question
 When a business bills in US dollars and reports in Canadian dollars, the CAD value of an invoice depends on which day's exchange rate is used. How much does that choice matter for an invoice, a later credit note, or a payment made on different dates, and how does the effect change in calm and volatile periods?
 
-"Risk" here means exposure: how sensitive the recorded CAD value of a USD document is to the choice of conversion date. This is a sensitivity analysis on historical rates. It does not forecast rates or estimate losses.
-
 ## Findings
 Based on 2,000 invented USD invoices and 240 invented credit notes, converted at Bank of Canada rates from 2017 to 2026. The results show how sensitive the CAD value is to the date chosen under the stated assumptions. They are not findings about any real business.
 
